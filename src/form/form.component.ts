@@ -62,6 +62,11 @@ export class FormComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.form.patchValue({
+      option: this.defaultData.option,
+      values: this.defaultData.values.join(',')
+    });
+
     this.form.get('option')?.valueChanges.subscribe(() => {
       this.form.get('values')?.updateValueAndValidity();
     });
