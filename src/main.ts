@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormComponent } from './form/form.component';
 import { provideAnimations } from '@angular/platform-browser/animations';
@@ -7,6 +7,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
   selector: 'app-root',
   standalone: true,
   imports: [FormComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <h1>Custom Form Example</h1>
     <app-form [options]="options" [defaultData]="defaultData"></app-form>
